@@ -1,0 +1,7 @@
+{
+    "recon.defaultFuzzer": "echidna",
+    "recon.medusa.testLimit": 0,
+    "recon.echidna.testLimit": 1000000,
+    "recon.echidna.workers": 10,
+    "recon.medusa.workers": 8
+}

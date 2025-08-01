@@ -1,0 +1,277 @@
+{
+  "out/DoubleJumpRateModel.sol/DoubleJumpRateModel.json": {
+    "functions": [
+      {
+        "signature": "configureInterestRateModel(uint256,uint256,uint256,uint256,uint256,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      }
+    ],
+    "separated": true
+  },
+  "out/MockOracle.sol/MockOracle.json": {
+    "functions": [
+      {
+        "signature": "setPrice(address,uint256,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      }
+    ],
+    "separated": true
+  },
+  "out/OracleEngine.sol/OracleEngine.json": {
+    "functions": [
+      {
+        "signature": "grantRole(bytes32,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "initialize(address,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "renounceRole(bytes32,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "revokeRole(bytes32,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setAssetConfig(address,address,address,uint256,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      }
+    ],
+    "separated": true
+  },
+  "out/PTokenModule.sol/PTokenModule.json": {
+    "functions": [
+      {
+        "signature": "accrueInterest()",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "addReserves(uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "approve(address,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "borrow(uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "borrowOnBehalfOf(address,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "deposit(uint256,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "initialize(address,address,uint256,uint256,uint256,uint256,string,string,uint8)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "liquidateBorrow(address,uint256,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "mint(uint256,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "redeem(uint256,address,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "reduceReservesConfigurator(uint256)",
+        "actor": "admin",
+        "mode": "normal"
+      },
+      {
+        "signature": "reduceReservesEmergency(uint256)",
+        "actor": "admin",
+        "mode": "normal"
+      },
+      {
+        "signature": "reduceReservesOwner(uint256)",
+        "actor": "admin",
+        "mode": "normal"
+      },
+      {
+        "signature": "repayBorrow(uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "repayBorrowOnBehalfOf(address,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "seize(address,address,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setBorrowRateMax(uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setProtocolSeizeShare(uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setReserveFactor(uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "sweepToken(address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "transfer(address,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "transferFrom(address,address,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "withdraw(uint256,address,address)",
+        "actor": "actor",
+        "mode": "normal"
+      }
+    ],
+    "separated": true
+  },
+  "out/RiskEngineModule.sol/RiskEngineModule.json": {
+    "functions": [
+      {
+        "signature": "borrowAllowed(address,address,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "configureEMode(uint8,tuple)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "configureMarket(address,tuple)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "enterMarkets(address[])",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "exitMarket(address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "mintVerify(address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "repayBorrowVerify(address,address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setBorrowPaused(address,bool)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setCloseFactor(address,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setMarketBorrowCaps(address[],uint256[])",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setMarketSupplyCaps(address[],uint256[])",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setMintPaused(address,bool)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setOracle(address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setReserveShares(uint256,uint256)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setSeizePaused(bool)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "setTransferPaused(bool)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "supportEMode(uint8,bool,address[],bool[],bool[])",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "supportMarket(address)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "switchEMode(uint8)",
+        "actor": "actor",
+        "mode": "normal"
+      },
+      {
+        "signature": "updateDelegate(address,bool)",
+        "actor": "actor",
+        "mode": "normal"
+      }
+    ],
+    "separated": true
+  }
+}
