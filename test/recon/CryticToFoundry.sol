@@ -61,14 +61,51 @@ contract CryticToFoundry is Test, TargetFunctions, FoundryAsserts {
 
     // forge test --match-test test_pTokenModule_repayBorrow_clamped_2nll -vvv
     function test_pTokenModule_repayBorrow_clamped_2nll() public {
-    
-        pTokenModule_borrow_clamped(10730188442365486776222178948845479225689274);
-    
+        pTokenModule_borrow_clamped(
+            10_730_188_442_365_486_776_222_178_948_845_479_225_689_274
+        );
+
         riskEngineModule_exitMarket(0x094bdf1fc7ed373608f751E6941ccAf67991A663);
-    
+
         pTokenModule_borrow_clamped(1);
-    
-        pTokenModule_repayBorrow_clamped(6168258700849947812277441874847792116850766383656433823946679);
-    
+
+        pTokenModule_repayBorrow_clamped(
+            6_168_258_700_849_947_812_277_441_874_847_792_116_850_766_383_656_433_823_946_679
+        );
+    }
+
+    // forge test --match-test test_pTokenModule_repayBorrowOnBehalfOf_clamped_t61k -vvv
+    function test_pTokenModule_repayBorrowOnBehalfOf_clamped_t61k() public {
+        pTokenModule_borrow_clamped(0);
+
+        riskEngineModule_exitMarket(0x094bdf1fc7ed373608f751E6941ccAf67991A663);
+
+        pTokenModule_borrow_clamped(1);
+
+        pTokenModule_repayBorrowOnBehalfOf_clamped(
+            0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496, 1
+        );
+    }
+
+    // forge test --match-test test_pTokenModule_repayBorrow_clamped_o67v -vvv
+    function test_pTokenModule_repayBorrow_clamped_o67v() public {
+        pTokenModule_borrow_clamped(0);
+
+        riskEngineModule_exitMarket(0x094bdf1fc7ed373608f751E6941ccAf67991A663);
+
+        pTokenModule_borrow_clamped(1);
+
+        pTokenModule_repayBorrow_clamped(1);
+    }
+
+    // forge test --match-test test_prop_repay_borrow_reduce_borrow_balance_hpxe -vvv
+    function test_prop_repay_borrow_reduce_borrow_balance_hpxe() public {
+        pTokenModule_borrow_clamped(0);
+
+        riskEngineModule_exitMarket(0x094bdf1fc7ed373608f751E6941ccAf67991A663);
+
+        pTokenModule_borrow_clamped(1);
+
+        prop_repay_borrow_reduce_borrow_balance();
     }
 }

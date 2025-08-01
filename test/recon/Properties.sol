@@ -312,8 +312,7 @@ abstract contract Properties is BeforeAfter, Asserts {
             MockERC20(underlyingAsset).mint(actor, type(uint128).max);
         }
 
-        uint oldUnderlyingBalance =
-            MockERC20(underlyingAsset).balanceOf(actor);
+        uint256 oldUnderlyingBalance = MockERC20(underlyingAsset).balanceOf(actor);
 
         uint256 underlyingAmountToDeposit =
             between(1, 1, MockERC20(underlyingAsset).balanceOf(actor));
@@ -338,5 +337,43 @@ abstract contract Properties is BeforeAfter, Asserts {
             sharesBefore,
             "Shares after redeem should return to original amount"
         );
+    }
+
+    function prop_repay_borrow_reduce_borrow_balance() public {
+        address actor = _getActor();
+        uint256 borrowBalanceBefore = pTokenModule.borrowBalanceStored(actor);
+
+        if (MockERC20(underlyingAsset).balanceOf(actor) < borrowBalanceBefore) {
+            MockERC20(underlyingAsset).mint(actor, borrowBalanceBefore);
+        }
+
+        if (borrowBalanceBefore > 0) {
+            uint256 repayAmount = between(1, 1, borrowBalanceBefore);
+
+            vm.prank(actor);
+            uint256 resNumber;
+
+            (bool success,) = address(pTokenModule).call(
+                abi.encodeWithSelector(
+                    pTokenModule.repayBorrow.selector, repayAmount, actor
+                )
+            );
+
+            if (success) {
+                resNumber = 1;
+            }
+
+            eq(
+                resNumber,
+                1,
+                "Repay should succeed if borrow balance is greater than zero"
+            );
+
+            lt(
+                pTokenModule.borrowBalanceStored(actor),
+                borrowBalanceBefore,
+                "Borrow balance should decrease after repayment"
+            );
+        }
     }
 }
