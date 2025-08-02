@@ -253,9 +253,9 @@ abstract contract PTokenModuleTargets is BaseTargetFunctions, Properties {
         pTokenModule.accrueInterest();
     }
 
-    function pTokenModule_addReserves(uint256 addAmount) public asActor {
-        pTokenModule.addReserves(addAmount);
-    }
+    // function pTokenModule_addReserves(uint256 addAmount) public asActor {
+    //     pTokenModule.addReserves(addAmount);
+    // }
 
     function pTokenModule_approve(address spender, uint256 amount) public asActor {
         pTokenModule.approve(spender, amount);

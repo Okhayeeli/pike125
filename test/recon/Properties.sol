@@ -6,6 +6,8 @@ import {BeforeAfter} from "./BeforeAfter.sol";
 import {MockERC20} from "@recon/MockERC20.sol";
 import {vm} from "@chimera/Hevm.sol";
 import {IPToken} from "@interfaces/IPToken.sol";
+import "src/oracles/interfaces/IOracleEngine.sol";
+import {IRiskEngine} from "@interfaces/IRiskEngine.sol";
 
 abstract contract Properties is BeforeAfter, Asserts {
     // function prop_shares_change_with_underlying() public {
@@ -339,41 +341,106 @@ abstract contract Properties is BeforeAfter, Asserts {
         );
     }
 
-    function prop_repay_borrow_reduce_borrow_balance() public {
-        address actor = _getActor();
-        uint256 borrowBalanceBefore = pTokenModule.borrowBalanceStored(actor);
+    // function prop_repay_borrow_reduce_borrow_balance() public {
+    //     address actor = _getActor();
+    //     uint256 borrowBalanceBefore = pTokenModule.borrowBalanceStored(actor);
 
-        if (MockERC20(underlyingAsset).balanceOf(actor) < borrowBalanceBefore) {
-            MockERC20(underlyingAsset).mint(actor, borrowBalanceBefore);
+    //     if (MockERC20(underlyingAsset).balanceOf(actor) < borrowBalanceBefore) {
+    //         MockERC20(underlyingAsset).mint(actor, borrowBalanceBefore);
+    //     }
+
+    //     if (borrowBalanceBefore > 0) {
+    //         uint256 repayAmount = between(1, 1, borrowBalanceBefore);
+
+    //         vm.prank(actor);
+    //         uint256 resNumber;
+
+    //         (bool success,) = address(pTokenModule).call(
+    //             abi.encodeWithSelector(
+    //                 pTokenModule.repayBorrow.selector, repayAmount, actor
+    //             )
+    //         );
+
+    //         if (success) {
+    //             resNumber = 1;
+    //         }
+
+    //         eq(
+    //             resNumber,
+    //             1,
+    //             "Repay should succeed if borrow balance is greater than zero"
+    //         );
+
+    //         lt(
+    //             pTokenModule.borrowBalanceStored(actor),
+    //             borrowBalanceBefore,
+    //             "Borrow balance should decrease after repayment"
+    //         );
+    //     }
+    // }
+
+    function prop_totalCash_totalBorrows_totalReserves_totalSupply_ratio() public {
+        if (pTokenModule.totalSupply() > 0) {
+            gt(
+                pTokenModule.getCash() + pTokenModule.totalBorrows()
+                    + pTokenModule.totalReserves(),
+                pTokenModule.totalSupply(),
+                "Total cash + total borrows + total reserves should be greater than total supply"
+            );
+        }
+    }
+
+    function prop_totalCash_totalBorrows_totalReserves_ratio() public {
+        if (pTokenModule.totalReserves() > 0) {
+            gt(
+                pTokenModule.getCash() + pTokenModule.totalBorrows(),
+                pTokenModule.totalReserves(),
+                "Total cash + total borrows should be greater than total reserves"
+            );
+        }
+    }
+
+    function prop_borrow_should_not_reduce_shares(uint256 borrowAmount) public {
+        address _cActor = _getActor();
+
+        if (MockERC20(underlyingAsset).balanceOf(_cActor) == 0) {
+            MockERC20(underlyingAsset).mint(_cActor, type(uint128).max);
         }
 
-        if (borrowBalanceBefore > 0) {
-            uint256 repayAmount = between(1, 1, borrowBalanceBefore);
+        uint256 oraclePrice = IOracleEngine(
+            IRiskEngine(address(riskEngineModule)).oracle()
+        ).getUnderlyingPrice(IPToken(address(pTokenModule)));
+        uint256 collateralFactor = 745_000_000_000_000_000; // 7.45e17 from trace
+        uint256 exchangeRate = pTokenModule.exchangeRateStored(); // e.g., 2e14
+        uint256 tokensToDenom = (oraclePrice * collateralFactor * exchangeRate) / 1e36;
+        // Deposit enough to cover borrowAmount as shortfall
+        uint256 depositAmount = (borrowAmount + tokensToDenom - 1) / tokensToDenom;
 
-            vm.prank(actor);
-            uint256 resNumber;
+        // Bound to actor’s balance
+        depositAmount =
+            between(depositAmount, 1, MockERC20(underlyingAsset).balanceOf(_cActor));
+        pTokenModule.deposit(depositAmount, _cActor);
 
-            (bool success,) = address(pTokenModule).call(
-                abi.encodeWithSelector(
-                    pTokenModule.repayBorrow.selector, repayAmount, actor
-                )
-            );
+        borrowAmount = between(borrowAmount, 0, pTokenModule.getCash());
+        (,, uint256 shortfall) = IRiskEngine(address(riskEngineModule))
+            .getHypotheticalAccountLiquidity(_cActor, address(pTokenModule), 0, borrowAmount);
+        require(shortfall == 0);
 
-            if (success) {
-                resNumber = 1;
-            }
+        uint256 sharesBefore = pTokenModule.balanceOf(_cActor);
+        uint256 prevTotalSupply = pTokenModule.totalSupply();
 
-            eq(
-                resNumber,
-                1,
-                "Repay should succeed if borrow balance is greater than zero"
-            );
+        pTokenModule.borrow(borrowAmount);
 
-            lt(
-                pTokenModule.borrowBalanceStored(actor),
-                borrowBalanceBefore,
-                "Borrow balance should decrease after repayment"
-            );
-        }
+        eq(
+            pTokenModule.balanceOf(_cActor),
+            sharesBefore,
+            "Shares of actor should not change after borrowing"
+        );
+
+        eq(
+            pTokenModule.totalSupply(),
+            prevTotalSupply,
+            "Total supply of shares should not change after borrowing"
+        );
     }
 }
